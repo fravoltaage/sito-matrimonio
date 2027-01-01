@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julie &amp; Francesco — 16.07.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F1E7;
+    --paper-2:#EDE8DA;
+    --ink:#34382E;
+    --ink-soft:#5C6253;
+    --green:#2E3B2C;
+    --green-2:#46553F;
+    --sage:#8C9A78;
+    --corda:#B9A47C;
+    --corda-deep:#9C8862;
+    --line:#D7CFBC;
+    --display:'Cormorant Garamond', Georgia, serif;
+    --sans:'Jost', system-ui, sans-serif;
+    /* reshaped by the Tweaks panel */
+    --names-font:'Dancing Script', cursive;
+    --mark-font:'Dancing Script', cursive;
+    --sec-pad:108px;
+    --hero-size:clamp(64px,14vw,168px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  [data-lang="it"] .fr{display:none;}
+  [data-lang="fr"] .it{display:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  .narrow{max-width:760px;margin:0 auto;padding:0 28px;}
+
+  /* labels & headings */
+  .eyebrow{
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:12px;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:var(--corda-deep);
+  }
+  h2.section-title{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(38px,6vw,68px);
+    line-height:1.02;
+    color:#4F5941;
+    letter-spacing:.01em;
+  }
+  .lead{
+    font-family:var(--display);
+    font-size:clamp(20px,2.4vw,26px);
+    font-style:italic;
+    color:var(--ink-soft);
+    font-weight:400;
+  }
+
+  /* ornament divider */
+  .orn{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--corda);}
+  .orn::before,.orn::after{content:"";height:1px;width:64px;background:var(--line);}
+  .orn span{display:inline-block;width:7px;height:7px;border:1px solid var(--corda-deep);transform:rotate(45deg);}
+
+  /* NAV */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    transition:background .4s ease, box-shadow .4s ease, padding .4s ease;
+  }
+  header.nav.solid{
+    background:rgba(244,241,231,.92);
+    backdrop-filter:blur(8px);
+    box-shadow:0 1px 0 var(--line);
+    padding:12px 28px;
+  }
+  .monogram{display:block;}
+  .monogram img{height:72px;width:auto;transition:height .4s ease;}
+  header.nav.solid .monogram img{height:54px;}
+  @media (prefers-reduced-motion: reduce){.monogram img{transition:none;}}
+  header.nav .links{display:flex;gap:30px;align-items:center;}
+  header.nav a.nl{
+    font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;font-weight:400;position:relative;
+    transition:color .25s;
+  }
+  header.nav a.nl::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--corda-deep);transition:width .3s;}
+  header.nav a.nl:hover{color:var(--corda-deep);}
+  header.nav a.nl:hover::after{width:100%;}
+  .langtog{display:flex;gap:2px;align-items:center;font-size:11px;letter-spacing:.12em;}
+  .langtog button{
+    background:none;border:none;cursor:pointer;font-family:var(--sans);
+    font-size:11px;letter-spacing:.14em;color:var(--ink-soft);padding:4px 6px;font-weight:400;
+    transition:color .2s;
+  }
+  .langtog button.on{color:var(--green);font-weight:500;}
+  .langtog .sep{color:var(--line);}
+  .nav-links-mobile{display:none;}
+
+  /* HERO */
+  .hero{
+    min-height:100svh;position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:120px 28px 60px;overflow:hidden;
+  }
+  .hero .topword{margin-bottom:26px;}
+  .hero h1{
+    font-family:var(--names-font);
+    font-weight:500;
+    font-size:var(--hero-size);
+    line-height:.92;
+    color:#4F5941;
+    letter-spacing:.005em;
+    transition:font-size .5s ease;
+  }
+  .hero h1{width:min(100%,max(320px,calc(var(--hero-size) * 3.6)));}
+  .hero h1 img{width:100%;height:auto;}
+  /* data e luogo — come nel Save the Date */
+  .hero .meta{--n:clamp(46px,6vw,62px);margin-top:34px;display:flex;flex-direction:column;align-items:center;font-family:'Gowun Batang',Georgia,serif;font-weight:400;color:#4F5941;white-space:nowrap;}
+  .hero .meta .dash{width:calc(var(--n) * 1.32);height:4px;border-radius:50%;background:currentColor;}
+  .hero .meta .day{margin-top:calc(var(--n) * .62);font-family:var(--sans);font-size:calc(var(--n) * .5);line-height:1.2;letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;}
+  .hero .meta .date{display:flex;align-items:center;gap:calc(var(--n) * .36);margin:calc(var(--n) * .34) 0;font-family:var(--display);font-weight:400;font-variant-numeric:lining-nums;font-size:calc(var(--n) * 1.12);line-height:1;}
+  .hero .meta .date span{letter-spacing:.07em;margin-right:-.07em;}
+  .hero .meta .date i{width:4px;height:calc(var(--n) * .98);border-radius:50%;background:currentColor;}
+  .hero .meta .place{font-family:var(--display);font-weight:400;font-size:min(calc(var(--n) * .56),6vw);line-height:1.35;letter-spacing:.01em;margin-bottom:calc(var(--n) * .62);}
+  .hero .photoframe{
+    margin-top:46px;width:min(280px,64vw);aspect-ratio:3/3.6;
+    border-radius:50% 50% 4px 4px / 32% 32% 4px 4px;
+    overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 30px 60px -30px rgba(46,59,44,.5);
+  }
+  .hero .photoframe img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02);}
+  .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--corda-deep);}
+  .scrollcue .ln{width:1px;height:42px;background:var(--corda);animation:drip 2.2s ease-in-out infinite;}
+  @keyframes drip{0%,100%{opacity:.3;transform:scaleY(.6);}50%{opacity:1;transform:scaleY(1);}}
+
+  section{padding:var(--sec-pad) 0;transition:padding .5s ease;}
+  .center{text-align:center;}
+  /* Respiro — overall composition */
+  html[data-respiro="intimo"]{--sec-pad:72px;--hero-size:clamp(50px,11vw,120px);}
+  html[data-respiro="maestoso"]{--sec-pad:152px;--hero-size:clamp(72px,16vw,210px);}
+  /* smooth palette transitions on the large colour surfaces */
+  .countdown,.rsvp,footer,.hotels,#location,.intro,.gift{transition:background-color .6s ease,color .6s ease;}
+
+  /* INTRO / quote */
+  .intro p{
+    font-family:var(--display);font-style:italic;
+    font-size:clamp(24px,3.4vw,38px);line-height:1.42;color:var(--green-2);font-weight:400;
+  }
+  .intro .signoff{margin-top:28px;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--corda-deep);}
+
+  /* COUNTDOWN */
+  .countdown{background:var(--green);color:var(--paper);}
+  .countdown .eyebrow{color:var(--sage);}
+  .countdown .section-title{color:var(--paper);}
+  .cd-grid{display:flex;justify-content:center;gap:clamp(18px,5vw,64px);margin-top:48px;flex-wrap:wrap;}
+  .cd-cell{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:64px;}
+  .cd-num{font-family:var(--display);font-size:clamp(48px,8vw,90px);line-height:1;color:var(--paper);font-weight:500;}
+  .cd-lab{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sage);}
+
+  /* PROGRAMMA timeline */
+  .timeline{max-width:640px;margin:54px auto 0;position:relative;}
+  .timeline::before{content:"";position:absolute;left:37px;top:24px;bottom:24px;width:1px;background:var(--line);}
+  .tl-row{display:grid;grid-template-columns:76px 1fr;gap:26px;padding:15px 0;position:relative;align-items:center;}
+  .tl-med{width:76px;height:76px;border-radius:50%;background:var(--paper);border:1px solid var(--corda);display:flex;align-items:center;justify-content:center;position:relative;z-index:2;transition:background .35s,border-color .35s;}
+  .tl-med svg{width:46px;height:46px;display:block;color:var(--corda-deep);transition:color .35s;}
+  .tl-med svg.nudge-l{transform:translateX(-2px);}
+  .tl-med::before{content:"";position:absolute;inset:-1px;border-radius:50%;z-index:-1;opacity:0;transition:opacity .35s;}
+  .tl-row:hover .tl-med{border-color:#4F5941;}
+  .tl-row:hover .tl-med::before{opacity:1;}
+  .tl-row:hover .tl-med svg{color:#CED3C7;}
+  .tl-time{font-family:var(--sans);font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--corda-deep);font-weight:400;}
+  .tl-dot{display:none;}
+  .tl-body h3{font-family:var(--display);font-size:30px;font-weight:600;color:var(--green);line-height:1.06;margin-top:2px;}
+  .tl-body p{font-size:14px;color:var(--ink-soft);margin-top:2px;}
+
+  /* LOCATION */
+  .loc-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:48px;}
+  .loc-grid .big{grid-row:span 2;border-radius:3px;overflow:hidden;}
+  .loc-grid img{width:100%;height:100%;object-fit:cover;}
+  .loc-grid .sm{border-radius:3px;overflow:hidden;aspect-ratio:4/2.55;}
+  .loc-info{margin-top:42px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;}
+  .loc-info .addr{font-family:var(--display);font-size:22px;font-style:italic;color:var(--ink-soft);}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;
+    padding:14px 30px;border:1px solid var(--green);color:var(--green);background:none;
+    text-decoration:none;cursor:pointer;transition:all .3s;border-radius:2px;
+  }
+  .btn:hover{background:var(--green);color:var(--paper);}
+  .btn.solid{background:var(--green);color:var(--paper);}
+  .btn.solid:hover{background:var(--green-2);border-color:var(--green-2);}
+
+  /* HOTELS */
+  .hotels{background:var(--paper-2);}
+  .hcards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;}
+  .hcard{position:relative;}
+  .hcard .full{position:absolute;top:18px;right:18px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--paper);background:var(--green);border-radius:999px;padding:5px 11px;line-height:1.2;}
+  .hcard{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:32px 26px;display:flex;flex-direction:column;gap:10px;}
+  .hcard .tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--corda-deep);}
+  .hcard h3{font-family:var(--display);font-size:27px;font-weight:600;color:var(--green);line-height:1.05;}
+  .hcard .dist{font-size:13px;color:var(--sage);font-weight:400;letter-spacing:.02em;}
+  .hcard p{font-size:13.5px;color:var(--ink-soft);flex:1;}
+  .hcard a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);text-decoration:none;border-bottom:1px solid var(--corda);padding-bottom:3px;width:fit-content;transition:color .2s,border-color .2s;}
+  .hcard a:hover{color:var(--corda-deep);border-color:var(--corda-deep);}
+
+  /* RSVP */
+  .rsvp{background:var(--green);color:var(--paper);}
+  .rsvp .eyebrow{color:var(--sage);}
+  .rsvp .section-title{color:var(--paper);}
+  .rsvp .lead{color:var(--sage);}
+  form.rsvp-form{max-width:600px;margin:48px auto 0;display:flex;flex-direction:column;gap:26px;}
+  .field{display:flex;flex-direction:column;gap:9px;}
+  .field label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);}
+  .field input[type=text],.field input[type=email],.field textarea,.field select{
+    background:transparent;border:none;border-bottom:1px solid rgba(244,241,231,.32);
+    color:var(--paper);font-family:var(--sans);font-size:16px;font-weight:300;padding:9px 2px;outline:none;transition:border-color .3s;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:rgba(244,241,231,.4);}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--corda);}
+  .field textarea{resize:vertical;min-height:70px;}
+  .field select{appearance:none;border:1px solid rgba(244,241,231,.32);border-radius:2px;padding:12px;cursor:pointer;}
+  .field select option{color:var(--ink);}
+  .choice{display:flex;gap:14px;flex-wrap:wrap;}
+  .choice label{
+    flex:1;min-width:130px;cursor:pointer;border:1px solid rgba(244,241,231,.3);border-radius:2px;
+    padding:16px 18px;text-align:center;transition:all .25s;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .choice input{position:absolute;opacity:0;pointer-events:none;}
+  .choice label:hover{border-color:var(--corda);}
+  .choice input:checked+span{}
+  .choice label.sel{background:var(--paper);color:var(--green);border-color:var(--paper);}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .rsvp-form .btn{align-self:center;margin-top:8px;background:var(--corda);border-color:var(--corda);color:var(--green);padding:16px 46px;}
+  .rsvp-form .btn:hover{background:var(--paper);border-color:var(--paper);}
+  .form-note{text-align:center;font-size:12px;color:var(--sage);letter-spacing:.04em;}
+  .thanks{display:none;text-align:center;padding:30px 0;}
+  .thanks.show{display:block;animation:fade .6s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .thanks .big{font-family:var(--display);font-style:italic;font-size:40px;color:var(--paper);}
+  .thanks p{color:var(--sage);margin-top:10px;}
+
+  /* GIFT */
+  .gift .narrow{text-align:center;}
+  .gift-card{
+    margin:46px auto 0;max-width:540px;border:1px solid var(--line);border-radius:4px;
+    background:var(--paper-2);padding:44px 40px;position:relative;
+  }
+  .gift-card .corner{position:absolute;width:14px;height:14px;border:1px solid var(--corda);}
+  .gift-card .c1{top:12px;left:12px;border-right:none;border-bottom:none;}
+  .gift-card .c2{top:12px;right:12px;border-left:none;border-bottom:none;}
+  .gift-card .c3{bottom:12px;left:12px;border-right:none;border-top:none;}
+  .gift-card .c4{bottom:12px;right:12px;border-left:none;border-top:none;}
+  .gift-card .lbl{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--corda-deep);}
+  .gift-card .iban{font-family:var(--display);font-size:clamp(22px,3.6vw,30px);letter-spacing:.05em;color:var(--green);margin:14px 0 6px;user-select:all;}
+  .gift-card .holder{font-size:14px;color:var(--ink-soft);letter-spacing:.04em;}
+  .copybtn{margin-top:22px;font-size:11px;letter-spacing:.18em;}
+
+  /* FOOTER */
+  footer{background:var(--green);color:var(--paper);text-align:center;padding:80px 28px 60px;}
+  footer .fmono img{height:130px;width:auto;margin:0 auto;filter:brightness(0) invert(1);}
+  footer .fdate{margin-top:26px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--sage);}
+  footer .fnote{margin-top:30px;font-size:12px;letter-spacing:.04em;color:rgba(244,241,231,.55);}
+
+  /* Sfondo verde — come da guida del progetto */
+  .countdown,.rsvp,footer,.loc-green,.tl-med::before{
+    --stops:#67714C 0%,#67714C 15%,#646E4A 30%,#606A48 45%,#5C6646 60%,#566144 80%,#4F5941 100%;
+    background:
+      radial-gradient(70% 100% at 50% 100%, var(--stops)) top / 100% 20% no-repeat,
+      radial-gradient(70% 70% at 50% 20%, var(--stops)) top / 100% 100% no-repeat;
+    background-color:#4F5941;
+    color:#FFFFFF;
+  }
+  .countdown .eyebrow,.countdown .section-title,.cd-num,.cd-lab,
+  .rsvp .eyebrow,.rsvp .section-title,.rsvp .lead,.rsvp .field label,.rsvp .form-note,.thanks .big,.thanks p,
+  footer .fmono,footer .fdate,footer .fnote{color:#FFFFFF;}
+
+  /* Piante del Save the Date — verdi sul chiaro, bianche sul verde */
+  .hero,.countdown,#programma,.rsvp,.gift,footer{position:relative;isolation:isolate;overflow:hidden;}
+  .deco{position:absolute;z-index:-1;height:auto;max-width:none;pointer-events:none;user-select:none;opacity:.75;}
+  .deco.flip,.deco.d-monstera{transform:scaleX(-1);}
+  .countdown .deco,.rsvp .deco,footer .deco{filter:brightness(0) invert(1);opacity:.7;}
+  .hero .d-monstera{top:104px;left:-6vw;width:clamp(140px,27vw,400px);}
+  .hero .d-felce{top:104px;right:-3vw;width:clamp(130px,25vw,370px);}
+  .hero .d-foglie{bottom:-30px;left:-1vw;width:clamp(120px,22vw,330px);}
+  .hero .d-eucalipto{bottom:-20px;right:-1vw;width:clamp(120px,24vw,350px);}
+  .countdown .d-palma{left:-6px;bottom:-8px;width:clamp(150px,28vw,400px);}
+  .countdown .d-cactus{right:4vw;bottom:-44px;width:clamp(86px,15vw,210px);}
+  #programma .d-felce{top:0;left:-2vw;width:clamp(120px,24vw,340px);}
+  #programma .d-palma{right:-6px;bottom:-8px;width:clamp(150px,26vw,380px);}
+  .rsvp .d-monstera{top:-30px;left:-70px;width:clamp(130px,27vw,390px);}
+  .rsvp .d-felce{top:-10px;right:-30px;width:clamp(120px,24vw,350px);}
+  .rsvp .d-foglie{bottom:-24px;left:-20px;width:clamp(110px,calc(50vw - 260px),320px);}
+  .rsvp .d-eucalipto{bottom:-14px;right:-20px;width:clamp(120px,calc(50vw - 250px),340px);}
+  .rsvp.sent .d-foglie,.rsvp.sent .d-eucalipto{display:none;}
+  .gift .d-cactus{left:5vw;bottom:-50px;width:clamp(84px,15vw,210px);}
+  .gift .d-foglie{right:-10px;bottom:-30px;width:clamp(100px,19vw,280px);}
+  footer .d-palma{left:-6px;bottom:-8px;width:clamp(120px,24vw,320px);}
+  footer .d-eucalipto{right:-12px;bottom:-24px;width:clamp(100px,19vw,250px);}
+  @media(max-width:600px){
+    .deco{opacity:.6;}
+    .countdown .deco,.rsvp .deco,footer .deco{opacity:.55;}
+    .hero .d-monstera{top:100px;left:-54px;}
+    .hero .d-felce{top:88px;right:-36px;}
+    .hero .d-foglie{left:-30px;}
+    .hero .d-eucalipto{right:-26px;}
+    .countdown .d-palma{bottom:-34px;}
+    .countdown .d-cactus{right:-14px;bottom:-40px;}
+    #programma .d-felce{top:-14px;left:-30px;}
+    #programma .d-palma{bottom:-30px;}
+    .rsvp .d-monstera{top:-26px;left:-46px;}
+    .rsvp .d-foglie{left:-24px;bottom:-40px;}
+    .rsvp .d-eucalipto{right:-24px;bottom:-36px;}
+    .gift .d-cactus{left:-16px;bottom:-40px;}
+    .gift .d-foglie{right:-22px;bottom:-40px;}
+    footer .d-palma{bottom:-30px;}
+    footer .d-eucalipto{right:-18px;bottom:-30px;}
+  }
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(max-width:820px){
+    header.nav .links .nl{display:none;}
+    .nav-links-mobile{display:flex;}
+    .loc-grid{grid-template-columns:1fr;}
+    .loc-grid .big{grid-row:auto;aspect-ratio:4/2.6;}
+    .hcards{grid-template-columns:1fr;}
+    .two{grid-template-columns:1fr;}
+    .timeline::before{left:32px;}
+    .tl-row{grid-template-columns:64px 1fr;gap:18px;}
+    .tl-med{width:64px;height:64px;}
+    .tl-med svg{width:38px;height:38px;}
+    .tl-body h3{font-size:26px;}
+    .tl-time{font-size:22px;}
+    section{padding:80px 0;}
+  }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&amp;display=swap">
+<link id="gfont-Dancing-Script" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@300;400;500;600;700&amp;display=swap">
+<link id="gfont-Pacifico" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico:wght@300;400;500;600;700&amp;display=swap">
+<link id="gfont-Caveat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@300;400;500;600;700&amp;display=swap">
+<link id="gfont-Architects-Daughter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@300;400;500;600;700&amp;display=swap">
+<link id="gfont-Comfortaa" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&amp;display=swap">
+<link id="gfont-Libre-Baskerville" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@300;400;500;600;700&amp;display=swap">
+<link id="gfont-Parisienne" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&amp;display=swap">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="monogram"><img src="assets/logo-jf-2.svg" width="133" height="202" alt="Julie &amp; Francesco"></a>
+  <nav class="links">
+    <a class="nl" href="#programma" data-it="Programma" data-fr="Programme">Programma</a>
+    <a class="nl" href="#location" data-it="Location" data-fr="Lieu">Location</a>
+    <a class="nl" href="#dormire" data-it="Dove dormire" data-fr="Où dormir">Dove dormire</a>
+    <a class="nl" href="#rsvp" data-it="Conferma" data-fr="RSVP">Conferma</a>
+    <a class="nl" href="#regalo" data-it="Regalo" data-fr="Cadeau">Regalo</a>
+    <div class="langtog">
+      <button data-set="it" class="on">IT</button><span class="sep">/</span><button data-set="fr">FR</button>
+    </div>
+  </nav>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <img class="deco d-monstera" src="assets/piante/pianta-monstera.webp" width="800" height="803" alt="" aria-hidden="true">
+  <img class="deco d-felce flip" src="assets/piante/pianta-felce.webp" width="700" height="784" alt="" aria-hidden="true">
+  <img class="deco d-foglie" src="assets/piante/pianta-foglie.webp" width="660" height="989" alt="" aria-hidden="true" loading="lazy">
+  <img class="deco d-eucalipto" src="assets/piante/pianta-eucalipto.webp" width="700" height="942" alt="" aria-hidden="true" loading="lazy">
+  <div class="topword eyebrow it">Ci sposiamo</div>
+  <div class="topword eyebrow fr">Nous nous marions</div>
+  <h1><img src="assets/julie-e-francesco.png" width="1250" height="806" alt="Julie e Francesco"></h1>
+  <div class="meta">
+    <span class="dash" aria-hidden="true"></span>
+    <div class="day" data-it="Venerdì" data-fr="Vendredi">Venerdì</div>
+    <time class="date" datetime="2027-07-23"><span>23</span><i aria-hidden="true"></i><span>07</span><i aria-hidden="true"></i><span>27</span></time>
+    <div class="place" data-it="Castello di Osasco, ore 16:30" data-fr="Castello di Osasco, 16h30">Castello di Osasco, ore 16:30</div>
+    <span class="dash" aria-hidden="true"></span>
+  </div>
+  <div class="photoframe"><img src="assets/sposi.jpg" alt="Julie e Francesco"></div>
+  <div class="scrollcue"><div class="ln"></div></div>
+</section>
+
+<section class="intro center">
+  <div class="narrow reveal">
+    <div class="orn" style="margin-bottom:34px;"><span></span></div>
+    <p class="it">Tra le mura di un castello del Quattrocento, nel verde di un parco secolare, abbiamo scelto di dirci “sì”. Saremmo felici di avervi accanto in quel giorno.</p>
+    <p class="fr">Entre les murs d'un château du XVe siècle, dans la verdure d'un parc séculaire, nous avons choisi de nous dire « oui ». Nous serions heureux de vous avoir à nos côtés ce jour-là.</p>
+    <div class="signoff" data-it="— Julie &amp; Francesco" data-fr="— Julie &amp; Francesco">— Julie &amp; Francesco</div>
+  </div>
+</section>
+
+<section class="countdown center" id="countdown">
+  <img class="deco d-palma" src="assets/piante/pianta-palma.webp" width="800" height="671" alt="" aria-hidden="true" loading="lazy">
+  <img class="deco d-cactus" src="assets/piante/pianta-cactus.webp" width="440" height="691" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap reveal">
+    <div class="eyebrow it">Manca poco</div>
+    <div class="eyebrow fr">Plus que quelques jours</div>
+    <h2 class="section-title" style="margin-top:16px;" data-it="Il conto alla rovescia" data-fr="Le compte à rebours">Il conto alla rovescia</h2>
+    <div class="cd-grid" id="cd">
+      <div class="cd-cell"><span class="cd-num" id="cd-d">—</span><span class="cd-lab" data-it="Giorni" data-fr="Jours">Giorni</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cd-h">—</span><span class="cd-lab" data-it="Ore" data-fr="Heures">Ore</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cd-m">—</span><span class="cd-lab" data-it="Minuti" data-fr="Minutes">Minuti</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cd-s">—</span><span class="cd-lab" data-it="Secondi" data-fr="Secondes">Secondi</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="programma">
+  <img class="deco d-felce" src="assets/piante/pianta-felce.webp" width="700" height="784" alt="" aria-hidden="true" loading="lazy">
+  <img class="deco d-palma flip" src="assets/piante/pianta-palma.webp" width="800" height="671" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap center reveal">
+    <div class="eyebrow it">Il nostro giorno</div>
+    <div class="eyebrow fr">Notre journée</div>
+    <h2 class="section-title" style="margin-top:16px;" data-it="Programma della giornata" data-fr="Le programme de la journée">Programma della giornata</h2>
+  </div>
+  <div class="timeline reveal">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-rings" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="41" r="13"/><circle cx="24" cy="41" r="10.4"/><circle cx="42" cy="43" r="11"/><circle cx="42" cy="43" r="8.6"/><path d="M18.6 24.4h10.8l3.2 4.6-8.6 5.4-8.6-5.4z"/><path d="M18.6 24.4 24 29h5.4M13.4 29h21.2M24 29v5.4"/><path d="M24 18.6v-3.4M18 20l-2-2.6M30 20l2-2.6"/></g></symbol>
+<symbol id="ic-drink" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 22h26l-2.6 27a4 4 0 0 1-4 3.6H23.6a4 4 0 0 1-4-3.6z"/><path d="M18.4 31h25.2"/><rect x="23" y="35" width="8" height="8" rx="1.4" transform="rotate(-12 27 39)"/><rect x="32" y="40" width="7.4" height="7.4" rx="1.4" transform="rotate(14 35.7 43.7)"/><circle cx="45" cy="18.6" r="7"/><path d="M45 11.6v14M38 18.6h14M40.2 13.8l9.6 9.6M40.2 23.4l9.6-9.6"/></g></symbol>
+<symbol id="ic-cloche" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 38c0-10.5 8.5-19 19-19s19 8.5 19 19z"/><path d="M17.6 38c0-8 6.4-14.4 14.4-14.4S46.4 30 46.4 38"/><path d="M9 38h46a2.6 2.6 0 0 1 0 5.2H9a2.6 2.6 0 0 1 0-5.2z"/><circle cx="32" cy="16.6" r="2.6"/><path d="M32 19.2v-.2"/><path d="M14 47.4c3.4 2.6 7.6 3.6 12.6 3.6h14.8c2.6 0 4.6-1.2 5.6-3M45.4 48c2.6.6 4.6 1.8 6 3.6"/></g></symbol>
+<symbol id="ic-cake" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54h36V42.6H14z"/><path d="M18.6 42.6V33h26.8v9.6"/><path d="M23.4 33v-8.6h17.2V33"/><path d="M14 45.6c2.6 0 3.8-2.2 6-2.2s3.4 2.2 6 2.2 3.8-2.2 6-2.2 3.4 2.2 6 2.2 3.8-2.2 6-2.2 3.4 2 6 2.2M18.6 36c2.2 0 3.2-2 5.2-2s2.8 2 5 2 3.2-2 5.2-2 2.8 2 5 2 3-1.8 5-2"/><path d="M32 24.4v-5.6"/><path d="M32 18.8c-1.8-1.6-1.8-4 0-5.8 1.8 1.8 1.8 4.2 0 5.8z"/><path d="M26 15.4l-2-2.4M38 15.4l2-2.4"/></g></symbol>
+<symbol id="ic-fireworks" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M32 32V13M32 32l13.4-13.4M32 32h19M32 32l13.4 13.4M32 32v19M32 32l-13.4 13.4M32 32H13M32 32L18.6 18.6"/><path d="M32 15.4v4.2M44 20l-3 3M48.6 32h-4.2M44 44l-3-3M32 48.6v-4.2M20 44l3-3M15.4 32h4.2M20 20l3 3"/></g><g fill="currentColor"><circle cx="32" cy="12" r="1.3"/><circle cx="46.4" cy="17.6" r="1.3"/><circle cx="52" cy="32" r="1.3"/><circle cx="46.4" cy="46.4" r="1.3"/><circle cx="32" cy="52" r="1.3"/><circle cx="17.6" cy="46.4" r="1.3"/><circle cx="12" cy="32" r="1.3"/><circle cx="17.6" cy="17.6" r="1.3"/></g><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M8 20v3.6M6.2 21.8h3.6M56 44v3.6M54.2 45.8h3.6M52 8v3M50.5 9.5h3"/></g></symbol>
+</defs></svg>
+    <div class="tl-row"><div class="tl-med"><svg><use href="#ic-rings"></use></svg></div><div class="tl-body"><div class="tl-time" data-it="ore 16:30" data-fr="16h30">ore 16:30</div><h3 data-it="Cerimonia" data-fr="Cérémonie">Cerimonia</h3><p data-it="Tra gli alberi secolari" data-fr="Parmi les arbres centenaires">Tra gli alberi secolari</p></div></div>
+    <div class="tl-row"><div class="tl-med"><svg class="nudge-l"><use href="#ic-drink"></use></svg></div><div class="tl-body"><div class="tl-time" data-it="ore 18:00" data-fr="18h00">ore 18:00</div><h3 data-it="Aperitivo" data-fr="Apéritif">Aperitivo</h3><p data-it="Nel parco del castello" data-fr="Dans le parc du château">Nel parco del castello</p></div></div>
+    <div class="tl-row"><div class="tl-med"><svg><use href="#ic-cloche"></use></svg></div><div class="tl-body"><div class="tl-time" data-it="ore 20:30" data-fr="20h30">ore 20:30</div><h3 data-it="Cena" data-fr="Dîner">Cena</h3><p data-it="Nella corte del castello" data-fr="Dans la cour du château">Nella corte del castello</p></div></div>
+    <div class="tl-row"><div class="tl-med"><svg><use href="#ic-cake"></use></svg></div><div class="tl-body"><div class="tl-time" data-it="ore 22:30" data-fr="22h30">ore 22:30</div><h3 data-it="Taglio della torta" data-fr="Découpe du gâteau">Taglio della torta</h3><p data-it="Il momento più dolce" data-fr="Le moment le plus doux">Il momento più dolce</p></div></div>
+    <div class="tl-row"><div class="tl-med"><svg><use href="#ic-fireworks"></use></svg></div><div class="tl-body"><div class="tl-time" data-it="ore 23:00" data-fr="23h00">ore 23:00</div><h3 data-it="Festa fino alle 3:00" data-fr="Fête jusqu'à 3h00">Festa fino alle 3:00</h3><p data-it="Si balla sotto le luci" data-fr="On danse sous les lumières">Si balla sotto le luci</p></div></div>
+  </div>
+</section>
+
+<section id="location" style="background:var(--paper-2);">
+  <div class="wrap reveal">
+    <div class="center">
+      <div class="eyebrow it">Dove festeggiamo</div>
+      <div class="eyebrow fr">Où nous fêtons</div>
+      <h2 class="section-title" style="margin-top:16px;">Castello di Osasco</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="big"><image-slot id="osasco-castello" shape="rect" placeholder="Trascina qui una foto del castello"></image-slot></div>
+      <div class="sm"><image-slot id="osasco-parco" shape="rect" placeholder="Trascina qui una foto della corte o del parco"></image-slot></div>
+      <div class="sm loc-green" style="display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:#FFFFFF;padding:20px;">
+          <div class="eyebrow" style="color:#FFFFFF;" data-it="Un castello del 1400" data-fr="Un château du XVe siècle">Un castello del 1400</div>
+          <div style="font-family:var(--display);font-size:30px;font-style:italic;margin-top:10px;line-height:1.2;" data-it="Tra corte, portici e parco" data-fr="Entre cour, portiques et parc">Tra corte, portici e parco</div>
+        </div>
+      </div>
+    </div>
+    <div class="loc-info">
+      <div class="addr">Via Castello di Osasco, 10 — 10060 Osasco (TO)</div>
+      <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Castello+di+Osasco+Via+Castello+di+Osasco+10+Osasco+TO">
+        <span data-it="Apri la mappa" data-fr="Ouvrir la carte">Apri la mappa</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="hotels" id="dormire">
+  <div class="wrap reveal">
+    <div class="center">
+      <div class="eyebrow it">Per chi resta a dormire</div>
+      <div class="eyebrow fr">Pour ceux qui restent</div>
+      <h2 class="section-title" style="margin-top:16px;" data-it="Dove dormire" data-fr="Où dormir">Dove dormire</h2>
+      <p class="lead" style="margin-top:14px;" data-it="Qualche indirizzo che amiamo, a pochi minuti dalla festa." data-fr="Quelques adresses que nous aimons, à quelques minutes de la fête.">Qualche indirizzo che amiamo, a pochi minuti dalla festa.</p>
+    </div>
+    <div class="hcards">
+      <div class="hcard">
+        <span class="full" data-it="Completo" data-fr="Complet">Completo</span>
+        <div class="tag" data-it="Agriturismo" data-fr="Agritourisme">Agriturismo</div>
+        <h3>Agriturismo Il Torrione</h3>
+        <div class="dist" data-it="Nei dintorni di Osasco" data-fr="Aux alentours d'Osasco">Nei dintorni di Osasco</div>
+        <p data-it="Un agriturismo immerso nella campagna, accogliente e tranquillo. Riservato per intero agli invitati del matrimonio." data-fr="Un agritourisme au cœur de la campagne, accueillant et paisible. Réservé en entier aux invités du mariage.">Un agriturismo immerso nella campagna, accogliente e tranquillo. Riservato per intero agli invitati del matrimonio.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Agriturismo+Il+Torrione+Osasco+TO" target="_blank" rel="noopener" data-it="Scopri →" data-fr="Découvrir →">Scopri →</a>
+      </div>
+      <div class="hcard">
+        <div class="tag" data-it="Hotel" data-fr="Hôtel">Hotel</div>
+        <h3>Glicini Hotel</h3>
+        <div class="dist" data-it="A pochi minuti dal castello" data-fr="À quelques minutes du château">A pochi minuti dal castello</div>
+        <p data-it="Comodo e accogliente, vicinissimo alla location: la scelta più semplice per restare fino a tardi." data-fr="Confortable et accueillant, tout près du lieu de fête : le choix le plus simple pour rester tard.">Comodo e accogliente, vicinissimo alla location: la scelta più semplice per restare fino a tardi.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Glicini+Hotel+Osasco+TO" target="_blank" rel="noopener" data-it="Scopri →" data-fr="Découvrir →">Scopri →</a>
+      </div>
+      <div class="hcard">
+        <div class="tag" data-it="Hotel" data-fr="Hôtel">Hotel</div>
+        <h3>Hotel Barrage</h3>
+        <div class="dist" data-it="Pinerolo · a breve distanza" data-fr="Pinerolo · à courte distance">Pinerolo · a breve distanza</div>
+        <p data-it="Struttura moderna e confortevole a Pinerolo, ideale per chi arriva da fuori e vuole ogni comodità." data-fr="Établissement moderne et confortable à Pinerolo, idéal pour ceux qui viennent de loin.">Struttura moderna e confortevole a Pinerolo, ideale per chi arriva da fuori e vuole ogni comodità.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Barrage+Pinerolo+TO" target="_blank" rel="noopener" data-it="Scopri →" data-fr="Découvrir →">Scopri →</a>
+      </div>
+    </div>
+    <p class="center form-note" style="color:var(--corda-deep);margin-top:30px;" data-it="Consigliamo di prenotare con un po' di anticipo — luglio è alta stagione nel Pinerolese. Il pernottamento è a carico degli invitati: se vi serve una mano a trovare un alloggio, segnalatecelo nel modulo di conferma qui sotto." data-fr="Nous conseillons de réserver un peu à l'avance — juillet est la haute saison dans le Pinerolese. L'hébergement est à la charge des invités : si vous avez besoin d'aide pour trouver un logement, indiquez-le-nous dans le formulaire de confirmation ci-dessous.">Consigliamo di prenotare con un po' di anticipo — luglio è alta stagione nel Pinerolese. Il pernottamento è a carico degli invitati: se vi serve una mano a trovare un alloggio, segnalatecelo nel modulo di conferma qui sotto.</p>
+  </div>
+</section>
+
+<section class="rsvp" id="rsvp">
+  <img class="deco d-monstera" src="assets/piante/pianta-monstera.webp" width="800" height="803" alt="" aria-hidden="true" loading="lazy">
+  <img class="deco d-felce flip" src="assets/piante/pianta-felce.webp" width="700" height="784" alt="" aria-hidden="true" loading="lazy">
+  <img class="deco d-foglie" src="assets/piante/pianta-foglie.webp" width="660" height="989" alt="" aria-hidden="true" loading="lazy">
+  <img class="deco d-eucalipto" src="assets/piante/pianta-eucalipto.webp" width="700" height="942" alt="" aria-hidden="true" loading="lazy">
+  <div class="narrow reveal">
+    <div class="center">
+      <div class="eyebrow it">Ci sarete?</div>
+      <div class="eyebrow fr">Serez-vous là ?</div>
+      <h2 class="section-title" style="margin-top:16px;" data-it="Conferma la presenza" data-fr="Confirmez votre présence">Conferma la presenza</h2>
+      <p class="lead" style="margin-top:14px;" data-it="Vi chiediamo una conferma entro il 30 aprile 2027." data-fr="Merci de confirmer avant le 30 avril 2027.">Vi chiediamo una conferma entro il 30 aprile 2027.</p>
+    </div>
+    <form class="rsvp-form" id="form" onsubmit="return false;">
+      <div class="field">
+        <label data-it="Nome e cognome" data-fr="Nom et prénom">Nome e cognome</label>
+        <input type="text" data-it-ph="Es. Maria Rossi" data-fr-ph="Ex. Maria Rossi" placeholder="Es. Maria Rossi">
+      </div>
+      <div class="field">
+        <label data-it="Sarai dei nostri?" data-fr="Serez-vous présent·e ?">Sarai dei nostri?</label>
+        <div class="choice" data-group="presence">
+          <label class="sel"><input type="radio" name="presence" checked><span data-it="Ci sarò con gioia" data-fr="Je serai présent·e">Ci sarò con gioia</span></label>
+          <label><input type="radio" name="presence"><span data-it="Purtroppo non potrò" data-fr="Je ne pourrai pas">Purtroppo non potrò</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label data-it="Intolleranze o allergie alimentari" data-fr="Intolérances ou allergies alimentaires">Intolleranze o allergie alimentari</label>
+        <textarea data-it-ph="Raccontaci cosa dobbiamo sapere (glutine, lattosio, vegetariano…)" data-fr-ph="Dites-nous ce qu'il faut savoir (gluten, lactose, végétarien…)" placeholder="Raccontaci cosa dobbiamo sapere (glutine, lattosio, vegetariano…)"></textarea>
+      </div>
+      <div class="field">
+        <label data-it="Hai bisogno di pernottamento o navetta?" data-fr="Besoin d'hébergement ou de navette ?">Hai bisogno di pernottamento o navetta?</label>
+        <select>
+          <option data-it="No, grazie" data-fr="Non, merci">No, grazie</option>
+          <option data-it="Sì, mi serve un pernottamento" data-fr="Oui, j'ai besoin d'un hébergement">Sì, mi serve un pernottamento</option>
+          <option data-it="Sì, mi serve la navetta" data-fr="Oui, j'ai besoin de la navette">Sì, mi serve la navetta</option>
+          <option data-it="Sì, entrambi" data-fr="Oui, les deux">Sì, entrambi</option>
+        </select>
+      </div>
+      <button class="btn" id="send" data-it="Invia la conferma" data-fr="Envoyer la confirmation">Invia la conferma</button>
+    </form>
+    <div class="thanks" id="thanks">
+      <div class="orn" style="margin-bottom:20px;"><span></span></div>
+      <div class="big" data-it="Grazie di cuore!" data-fr="Merci infiniment !">Grazie di cuore!</div>
+      <p data-it="Abbiamo ricevuto la tua risposta. Non vediamo l'ora." data-fr="Nous avons bien reçu votre réponse. Nous avons hâte.">Abbiamo ricevuto la tua risposta. Non vediamo l'ora.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gift" id="regalo">
+  <img class="deco d-cactus" src="assets/piante/pianta-cactus.webp" width="440" height="691" alt="" aria-hidden="true" loading="lazy">
+  <img class="deco d-foglie flip" src="assets/piante/pianta-foglie.webp" width="660" height="989" alt="" aria-hidden="true" loading="lazy">
+  <div class="narrow reveal center">
+    <div class="eyebrow it">Un pensiero</div>
+    <div class="eyebrow fr">Une pensée</div>
+    <h2 class="section-title" style="margin-top:16px;" data-it="Il vostro regalo" data-fr="Votre cadeau">Il vostro regalo</h2>
+    <p class="lead" style="margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto;" data-it="La vostra presenza è il dono più grande. Se desiderate contribuire al nostro viaggio di nozze, vi lasciamo qui le coordinate." data-fr="Votre présence est le plus beau des cadeaux. Si vous souhaitez contribuer à notre voyage de noces, voici nos coordonnées.">La vostra presenza è il dono più grande. Se desiderate contribuire al nostro viaggio di nozze, vi lasciamo qui le coordinate.</p>
+    <div class="gift-card">
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <div class="lbl" data-it="Coordinate bancarie · IBAN" data-fr="Coordonnées bancaires · IBAN">Coordinate bancarie · IBAN</div>
+      <div class="iban" id="iban">FR76 3000 4002 7200 0010 5156 487</div>
+      <div class="holder" data-it="Intestato a Julie &amp; Francesco" data-fr="Au nom de Julie &amp; Francesco">Intestato a Julie &amp; Francesco</div>
+      <button class="btn copybtn" id="copy" data-it="Copia l'IBAN" data-fr="Copier l'IBAN">Copia l'IBAN</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img class="deco d-palma" src="assets/piante/pianta-palma.webp" width="800" height="671" alt="" aria-hidden="true" loading="lazy">
+  <img class="deco d-eucalipto" src="assets/piante/pianta-eucalipto.webp" width="700" height="942" alt="" aria-hidden="true" loading="lazy">
+  <div class="fmono"><img src="assets/logo-jf-2.svg" width="133" height="202" alt="Julie e Francesco"></div>
+  <div class="fdate">23 · 07 · 2027 — Osasco</div>
+  <div class="fnote" data-it="Con amore, Julie &amp; Francesco" data-fr="Avec amour, Julie &amp; Francesco">Con amore, Julie &amp; Francesco</div>
+</footer>
+
+<script>
+  // ---- language ----
+  function setLang(lang){
+    document.documentElement.setAttribute('data-lang',lang);
+    try{localStorage.setItem('jf_lang',lang);}catch(e){}
+    document.querySelectorAll('[data-it]').forEach(el=>{
+      const v=el.getAttribute('data-'+lang); if(v!==null) el.textContent=v;
+    });
+    document.querySelectorAll('[data-it-ph]').forEach(el=>{
+      const v=el.getAttribute('data-'+lang+'-ph'); if(v!==null) el.setAttribute('placeholder',v);
+    });
+    document.querySelectorAll('.langtog button').forEach(b=>b.classList.toggle('on',b.dataset.set===lang));
+    document.documentElement.lang=lang;
+  }
+  document.querySelectorAll('.langtog button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set)));
+  let startLang='it'; try{startLang=localStorage.getItem('jf_lang')||'it';}catch(e){}
+  setLang(startLang);
+
+  // ---- nav solid on scroll ----
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('solid',window.scrollY>40);
+  window.addEventListener('scroll',onScroll); onScroll();
+
+  // ---- countdown ----
+  const target=new Date('2027-07-23T16:30:00+02:00').getTime();
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    const now=Date.now();let d=target-now;
+    if(d<0)d=0;
+    const days=Math.floor(d/86400000);
+    const hrs=Math.floor(d%86400000/3600000);
+    const min=Math.floor(d%3600000/60000);
+    const sec=Math.floor(d%60000/1000);
+    document.getElementById('cd-d').textContent=days;
+    document.getElementById('cd-h').textContent=pad(hrs);
+    document.getElementById('cd-m').textContent=pad(min);
+    document.getElementById('cd-s').textContent=pad(sec);
+  }
+  tick(); setInterval(tick,1000);
+
+  // ---- choice buttons ----
+  document.querySelectorAll('.choice').forEach(group=>{
+    const labels=group.querySelectorAll('label');
+    labels.forEach(l=>l.addEventListener('click',()=>{
+      labels.forEach(x=>x.classList.remove('sel'));l.classList.add('sel');
+    }));
+  });
+
+  // ---- form submit (prototype) ----
+  document.getElementById('send').addEventListener('click',()=>{
+    document.getElementById('form').style.display='none';
+    document.getElementById('rsvp').classList.add('sent');
+    document.getElementById('thanks').classList.add('show');
+    document.getElementById('thanks').scrollIntoView===undefined;
+  });
+
+  // ---- copy iban ----
+  document.getElementById('copy').addEventListener('click',(e)=>{
+    const iban=document.getElementById('iban').textContent.replace(/\s+/g,'');
+    navigator.clipboard&&navigator.clipboard.writeText(iban);
+    const btn=e.currentTarget;const lang=document.documentElement.getAttribute('data-lang');
+    btn.textContent=lang==='fr'?'IBAN copié ✓':'IBAN copiato ✓';
+    setTimeout(()=>setLang(lang),1800);
+  });
+
+  // ---- reveal on scroll ----
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<!-- ===== Tweaks panel ===== -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="image-slot.js"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script type="text/babel">
+const PALETTES = {
+  salvia:{ '--paper':'#F4F1E7','--paper-2':'#EDE8DA','--ink':'#34382E','--ink-soft':'#5C6253','--green':'#2E3B2C','--green-2':'#46553F','--sage':'#8C9A78','--corda':'#B9A47C','--corda-deep':'#9C8862','--line':'#D7CFBC' },
+  bosco:{ '--paper':'#ECEFE2','--paper-2':'#DFE4D2','--ink':'#26301F','--ink-soft':'#4C5740','--green':'#1E2A18','--green-2':'#33462B','--sage':'#84976C','--corda':'#A9A06F','--corda-deep':'#8A8153','--line':'#CCD3BB' },
+  corda:{ '--paper':'#F1EADB','--paper-2':'#E8DEC9','--ink':'#3A3326','--ink-soft':'#6A5E49','--green':'#46512F','--green-2':'#5A6840','--sage':'#9AA277','--corda':'#C39A6B','--corda-deep':'#A9794D','--line':'#DBCDB2' },
+};
+const NAMES_FONT = {
+  serif:"'Cormorant Garamond', Georgia, serif",
+  corsivo:"'Dancing Script', cursive",
+  penna:"'Parisienne', cursive",
+};
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "palette": "salvia",
+  "firma": "penna",
+  "iniziali": "serif",
+  "respiro": "maestoso"
+}/*EDITMODE-END*/;
+
+function applyAll(t){
+  const root=document.documentElement;
+  const pal=PALETTES[t.palette]||PALETTES.salvia;
+  Object.entries(pal).forEach(([k,v])=>root.style.setProperty(k,v));
+  root.style.setProperty('--names-font', NAMES_FONT[t.firma]||NAMES_FONT.serif);
+  root.style.setProperty('--mark-font', NAMES_FONT[t.iniziali]||NAMES_FONT.corsivo);
+  root.setAttribute('data-respiro', t.respiro||'equilibrato');
+}
+
+function App(){
+  const [t,setTweak]=useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(()=>{ applyAll(t); },[t.palette,t.firma,t.iniziali,t.respiro]);
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Atmosfera cromatica" />
+      <TweakRadio label="Palette" value={t.palette}
+        options={[{value:'salvia',label:'Salvia'},{value:'bosco',label:'Bosco'},{value:'corda',label:'Corda'}]}
+        onChange={v=>setTweak('palette',v)} />
+      <TweakSection label="Tipografia" />
+      <TweakRadio label="Nomi · Julie & Francesco" value={t.firma}
+        options={[{value:'serif',label:'Serif'},{value:'corsivo',label:'Corsivo'},{value:'penna',label:'Penna'}]}
+        onChange={v=>setTweak('firma',v)} />
+      <TweakRadio label="Iniziali · J&F" value={t.iniziali}
+        options={[{value:'serif',label:'Serif'},{value:'corsivo',label:'Corsivo'},{value:'penna',label:'Penna'}]}
+        onChange={v=>setTweak('iniziali',v)} />
+      <TweakSection label="Composizione" />
+      <TweakRadio label="Respiro" value={t.respiro}
+        options={[{value:'intimo',label:'Intimo'},{value:'equilibrato',label:'Equilibrato'},{value:'maestoso',label:'Maestoso'}]}
+        onChange={v=>setTweak('respiro',v)} />
+    </TweaksPanel>
+  );
+}
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<App/>);
+</script>
+</body>
+</html>
