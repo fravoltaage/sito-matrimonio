@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Julie &amp; Francesco — 16.07.2027</title>
+<link rel="preload" as="image" href="assets/logo-jf-2.svg">
+<link rel="preload" as="image" href="assets/piante/pianta-monstera.webp">
+<link rel="preload" as="image" href="assets/piante/pianta-felce.webp">
+<link rel="preload" as="image" href="assets/piante/pianta-palma.webp">
+<link rel="preload" as="image" href="assets/piante/pianta-eucalipto.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -178,9 +183,9 @@
   .tl-med svg{width:46px;height:46px;display:block;color:var(--corda-deep);transition:color .35s;}
   .tl-med svg.nudge-l{transform:translateX(-2px);}
   .tl-med::before{content:"";position:absolute;inset:-1px;border-radius:50%;z-index:-1;opacity:0;transition:opacity .35s;}
-  .tl-row:hover .tl-med{border-color:#4F5941;}
-  .tl-row:hover .tl-med::before{opacity:1;}
-  .tl-row:hover .tl-med svg{color:#CED3C7;}
+  .tl-row:hover .tl-med,.tl-row.on .tl-med{border-color:#4F5941;}
+  .tl-row:hover .tl-med::before,.tl-row.on .tl-med::before{opacity:1;}
+  .tl-row:hover .tl-med svg,.tl-row.on .tl-med svg{color:#CED3C7;}
   .tl-time{font-family:var(--sans);font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--corda-deep);font-weight:400;}
   .tl-dot{display:none;}
   .tl-body h3{font-family:var(--display);font-size:30px;font-weight:600;color:var(--green);line-height:1.06;margin-top:2px;}
@@ -246,6 +251,8 @@
   .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
   .rsvp-form .btn{align-self:center;margin-top:8px;background:var(--corda);border-color:var(--corda);color:var(--green);padding:16px 46px;}
   .rsvp-form .btn:hover{background:var(--paper);border-color:var(--paper);}
+  .rsvp-form .btn:disabled{opacity:.6;cursor:default;}
+  .form-error{text-align:center;font-size:14px;line-height:1.5;color:#FFFFFF;margin-top:-8px;}
   .form-note{text-align:center;font-size:12px;color:var(--sage);letter-spacing:.04em;}
   .thanks{display:none;text-align:center;padding:30px 0;}
   .thanks.show{display:block;animation:fade .6s ease;}
@@ -276,7 +283,7 @@
   footer .fnote{margin-top:30px;font-size:12px;letter-spacing:.04em;color:rgba(244,241,231,.55);}
 
   /* Sfondo verde — come da guida del progetto */
-  .countdown,.rsvp,footer,.loc-green,.tl-med::before{
+  .countdown,.rsvp,footer,.loc-green,.tl-med::before,.ap-door{
     --stops:#67714C 0%,#67714C 15%,#646E4A 30%,#606A48 45%,#5C6646 60%,#566144 80%,#4F5941 100%;
     background:
       radial-gradient(70% 100% at 50% 100%, var(--stops)) top / 100% 20% no-repeat,
@@ -287,6 +294,7 @@
   .countdown .eyebrow,.countdown .section-title,.cd-num,.cd-lab,
   .rsvp .eyebrow,.rsvp .section-title,.rsvp .lead,.rsvp .field label,.rsvp .form-note,.thanks .big,.thanks p,
   footer .fmono,footer .fdate,footer .fnote{color:#FFFFFF;}
+  .rsvp .field .choice label.sel{color:#4F5941;}
 
   /* Piante del Save the Date — verdi sul chiaro, bianche sul verde */
   .hero,.countdown,#programma,.rsvp,.gift,footer{position:relative;isolation:isolate;overflow:hidden;}
@@ -330,6 +338,58 @@
     footer .d-eucalipto{right:-18px;bottom:-30px;}
   }
 
+  /* Apertura — l'invito si apre come un sipario di foglie, poi compaiono i nomi */
+  .apertura{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;animation:ap-end 0s linear 3.5s forwards;}
+  .apertura.ap-skip{opacity:0;pointer-events:none;transition:opacity .4s ease;}
+  @keyframes ap-end{to{visibility:hidden;}}
+  .ap-door{position:absolute;inset:0;will-change:transform;animation:ap-open 1.4s cubic-bezier(.76,0,.24,1) 2s forwards;}
+  .ap-l{--side:-1;clip-path:inset(0 calc(50% - 1px) 0 0);}
+  .ap-r{--side:1;clip-path:inset(0 0 0 50%);}
+  @keyframes ap-open{to{transform:translateX(calc(var(--side) * 51%));}}
+  .ap-p{position:absolute;height:auto;max-width:none;filter:brightness(0) invert(1);opacity:.72;
+    --fx:1;--a:0deg;--r:0deg;--dx:0px;--dy:0px;
+    transform:translate(0,0) rotate(var(--a)) scale(var(--fx),1);
+    animation:ap-grow 1.15s cubic-bezier(.2,.8,.2,1) both,ap-part 1.4s cubic-bezier(.6,0,.3,1) 1.9s forwards;}
+  @keyframes ap-grow{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--a) + var(--r))) scale(calc(var(--fx) * .7),.7);}}
+  @keyframes ap-part{to{translate:calc(var(--side) * 16vw) 0;rotate:calc(var(--side) * 9deg);}}
+  .ap-monstera{top:-3%;left:-5%;width:min(30vw,52vh,520px);--fx:-1;--dx:-14vmin;--dy:-12vmin;--r:-14deg;}
+  .ap-felce{top:-2%;right:-3%;width:min(27vw,46vh,470px);--fx:-1;--dx:14vmin;--dy:-12vmin;--r:14deg;animation-delay:.1s,1.9s;}
+  .ap-palma{left:-6px;bottom:-1%;width:min(31vw,50vh,500px);--dx:-12vmin;--dy:12vmin;--r:-10deg;animation-delay:.2s,1.9s;}
+  .ap-eucalipto{right:-2%;bottom:-2%;width:min(24vw,40vh,400px);--dx:12vmin;--dy:12vmin;--r:10deg;animation-delay:.3s,1.9s;}
+  .ap-cactus,.ap-foglie{display:none;}
+  @media (orientation:portrait){
+    .ap-monstera{left:-14vw;width:min(56vw,30vh);}
+    .ap-felce{right:-9vw;width:min(50vw,27vh);}
+    .ap-palma{width:min(62vw,30vh);}
+    .ap-eucalipto{right:-6vw;width:min(46vw,23vh);}
+    .ap-cactus{display:block;top:36%;left:-9vw;width:min(30vw,15vh);--dx:-16vmin;--r:-8deg;animation-delay:.38s,1.9s;}
+    .ap-foglie{display:block;top:40%;right:-10vw;width:min(34vw,17vh);--fx:-1;--dx:16vmin;--r:10deg;animation-delay:.46s,1.9s;}
+  }
+  .ap-logo{position:absolute;inset:0;margin:auto;height:clamp(84px,min(22vh,40vw),190px);width:auto;max-width:none;filter:brightness(0) invert(1);
+    animation:ap-seal-in 1s cubic-bezier(.2,.8,.2,1) .4s both,ap-seal-out .45s ease-in 1.75s forwards;}
+  @keyframes ap-seal-in{from{opacity:0;transform:scale(.88);}}
+  @keyframes ap-seal-out{to{opacity:0;transform:scale(1.1);}}
+  /* l'apertura aspetta che le piante siano caricate */
+  html.ap-wait .apertura,html.ap-wait .apertura *,html.ap-wait .hero *{animation-play-state:paused!important;}
+  /* ingresso dell'apertura: i nomi si scrivono, le piante crescono dagli angoli */
+  .hero .topword,.hero .meta,.hero .photoframe{animation:ap-rise .9s cubic-bezier(.2,.8,.2,1) 2.2s both;}
+  .hero .meta{animation-delay:3s;}
+  .hero .photoframe{animation-delay:3.25s;}
+  @keyframes ap-rise{from{opacity:0;transform:translateY(18px);}}
+  .hero h1 img{-webkit-mask:linear-gradient(90deg,#000 42%,transparent 58%) 0 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 42%,transparent 58%) 0 0/250% 100% no-repeat;animation:ap-write 1.6s cubic-bezier(.5,0,.3,1) 2.25s both;}
+  @keyframes ap-write{from{-webkit-mask-position:100% 0;mask-position:100% 0;}}
+  .hero .deco{animation:ap-leaf 1.5s cubic-bezier(.2,.8,.2,1) 2.5s both;}
+  @keyframes ap-leaf{from{opacity:0;translate:var(--dx,0px) var(--dy,0px);scale:.8;}}
+  .hero .d-monstera{--dx:-46px;--dy:-36px;}
+  .hero .d-felce{--dx:46px;--dy:-36px;animation-delay:2.62s;}
+  .hero .d-foglie{--dx:-40px;--dy:44px;animation-delay:2.74s;}
+  .hero .d-eucalipto{--dx:40px;--dy:44px;animation-delay:2.86s;}
+  html.ap-done .hero .topword,html.ap-done .hero .meta,html.ap-done .hero .photoframe,html.ap-done .hero h1 img,html.ap-done .hero .deco{animation:none;}
+  @media (prefers-reduced-motion: reduce){
+    .apertura{display:none;}
+    .hero .topword,.hero .meta,.hero .photoframe,.hero h1 img,.hero .deco{animation:none;}
+  }
+
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease;}
   .reveal.in{opacity:1;transform:none;}
 
@@ -359,6 +419,61 @@
 <link id="gfont-Parisienne" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&amp;display=swap">
 </head>
 <body>
+
+<div class="apertura" id="apertura" aria-hidden="true">
+  <div class="ap-door ap-l">
+    <img class="ap-p ap-monstera" src="assets/piante/pianta-monstera.webp" width="800" height="803" alt="">
+    <img class="ap-p ap-cactus" src="assets/piante/pianta-cactus.webp" width="440" height="691" alt="">
+    <img class="ap-p ap-palma" src="assets/piante/pianta-palma.webp" width="800" height="671" alt="">
+  </div>
+  <div class="ap-door ap-r">
+    <img class="ap-p ap-felce" src="assets/piante/pianta-felce.webp" width="700" height="784" alt="">
+    <img class="ap-p ap-foglie" src="assets/piante/pianta-foglie.webp" width="660" height="989" alt="">
+    <img class="ap-p ap-eucalipto" src="assets/piante/pianta-eucalipto.webp" width="700" height="942" alt="">
+  </div>
+  <img class="ap-logo" src="assets/logo-jf-2.svg" width="133" height="202" alt="">
+</div>
+<script>
+  // ---- apertura: parte quando le piante sono caricate; un tocco la salta ----
+  (function(){
+    var root=document.documentElement,ap=document.getElementById('apertura');
+    if(!ap)return;
+    var started=false,closed=false;
+    function close(){
+      if(closed)return;closed=true;
+      root.classList.remove('ap-wait');
+      if(ap.parentNode)ap.parentNode.removeChild(ap);
+      removeEventListener('keydown',skip);removeEventListener('wheel',skip);removeEventListener('touchmove',skip);
+    }
+    function start(){
+      if(started||closed)return;started=true;
+      root.classList.remove('ap-wait');
+      setTimeout(close,3600);
+    }
+    function skip(){
+      if(closed||ap.classList.contains('ap-skip'))return;
+      started=true;
+      root.classList.remove('ap-wait');root.classList.add('ap-done');
+      ap.classList.add('ap-skip');
+      setTimeout(close,420);
+    }
+    try{
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){root.classList.add('ap-done');close();return;}
+      root.classList.add('ap-wait');
+      setTimeout(start,1800);
+      var imgs=ap.querySelectorAll('img'),left=imgs.length;
+      var one=function(){if(--left<=0)start();};
+      for(var i=0;i<imgs.length;i++){
+        if(imgs[i].complete)one();
+        else{imgs[i].addEventListener('load',one);imgs[i].addEventListener('error',one);}
+      }
+      ap.addEventListener('click',skip);
+      addEventListener('keydown',skip);
+      addEventListener('wheel',skip,{passive:true});
+      addEventListener('touchmove',skip,{passive:true});
+    }catch(e){root.classList.remove('ap-wait');}
+  })();
+</script>
 
 <header class="nav" id="nav">
   <a href="#top" class="monogram"><img src="assets/logo-jf-2.svg" width="133" height="202" alt="Julie &amp; Francesco"></a>
@@ -543,6 +658,7 @@
         </select>
       </div>
       <button class="btn" id="send" data-it="Invia la conferma" data-fr="Envoyer la confirmation">Invia la conferma</button>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
     </form>
     <div class="thanks" id="thanks">
       <div class="orn" style="margin-bottom:20px;"><span></span></div>
@@ -601,6 +717,15 @@
   const onScroll=()=>nav.classList.toggle('solid',window.scrollY>40);
   window.addEventListener('scroll',onScroll); onScroll();
 
+  // ---- programma: l'icona a meta' schermo si accende allo scorrimento ----
+  const tlRows=[...document.querySelectorAll('.tl-row')];
+  const lightRows=()=>{
+    const y=window.innerHeight*.55;
+    tlRows.forEach(r=>{const b=r.getBoundingClientRect();r.classList.toggle('on',b.top<=y&&b.bottom>y);});
+  };
+  window.addEventListener('scroll',lightRows,{passive:true});
+  window.addEventListener('resize',lightRows); lightRows();
+
   // ---- countdown ----
   const target=new Date('2027-07-23T16:30:00+02:00').getTime();
   const pad=n=>String(n).padStart(2,'0');
@@ -626,12 +751,43 @@
     }));
   });
 
-  // ---- form submit (prototype) ----
-  document.getElementById('send').addEventListener('click',()=>{
-    document.getElementById('form').style.display='none';
-    document.getElementById('rsvp').classList.add('sent');
-    document.getElementById('thanks').classList.add('show');
-    document.getElementById('thanks').scrollIntoView===undefined;
+  // ---- invio della conferma al foglio Google ----
+  const RSVP_URL='https://script.google.com/macros/s/AKfycbyTzWBbCSB7dR3Tt5YrP5GGddbClad0pJu7d8kjTIa_iTfp_DCrSO2jhAh_i8EMUpy75A/exec';
+  const RSVP_MSG={
+    it:{sending:'Invio in corso…',name:'Scrivi il tuo nome e cognome.',fail:'Non siamo riusciti a salvare la risposta. Riprova tra poco oppure scrivici direttamente.'},
+    fr:{sending:'Envoi en cours…',name:'Indiquez votre nom et prénom.',fail:"Nous n'avons pas pu enregistrer votre réponse. Réessayez dans un instant ou écrivez-nous directement."}
+  };
+  const rsvpForm=document.getElementById('form'),sendBtn=document.getElementById('send'),formErr=document.getElementById('form-error');
+  const showErr=t=>{formErr.textContent=t;formErr.hidden=!t;};
+  sendBtn.addEventListener('click',async()=>{
+    if(sendBtn.disabled)return;
+    const m=RSVP_MSG[document.documentElement.getAttribute('data-lang')==='fr'?'fr':'it'];
+    const nameEl=rsvpForm.querySelector('input[type=text]');
+    const nome=nameEl.value.trim();
+    if(!nome){showErr(m.name);nameEl.focus();return;}
+    const scelta=[...rsvpForm.querySelectorAll('.choice label')].findIndex(l=>l.classList.contains('sel'));
+    const data={
+      nome,
+      presenza:scelta===1?'No':'Sì',
+      intolleranze:rsvpForm.querySelector('textarea').value.trim(),
+      alloggio:['No','Pernottamento','Navetta','Pernottamento e navetta'][rsvpForm.querySelector('select').selectedIndex]||''
+    };
+    showErr('');sendBtn.disabled=true;sendBtn.textContent=m.sending;
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
+    try{
+      // il testo semplice evita il controllo preliminare del browser, che Apps Script non gestisce
+      const res=await fetch(RSVP_URL,{method:'POST',body:JSON.stringify(data),signal:ctl.signal});
+      const out=await res.json();
+      if(!out||!out.ok)throw new Error('non salvata');
+      rsvpForm.style.display='none';
+      document.getElementById('rsvp').classList.add('sent');
+      document.getElementById('thanks').classList.add('show');
+    }catch(err){
+      showErr(m.fail);
+    }finally{
+      clearTimeout(timer);sendBtn.disabled=false;
+      setLang(document.documentElement.getAttribute('data-lang'));
+    }
   });
 
   // ---- copy iban ----
